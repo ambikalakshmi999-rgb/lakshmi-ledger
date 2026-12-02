@@ -1,32 +1,13 @@
 # Lakshmi Ledger
 
-Track expenses, set monthly category budgets and keep recurring subscriptions visible.
+A spending journal from ALK26. Tap a day to see the expenses behind its total, switch months to review earlier spending, and open Budgets to compare the selected month’s category totals with planned limits.
 
-**ALK26** · Quiet ambition. Meaningful innovation.
+![Spending calendar at phone width](docs/mobile-workflow.png)
 
-![Desktop dashboard using labeled sample data](docs/dashboard.png)
+## Start a ledger
 
-[Mobile dashboard](docs/mobile.png)
+Use Node 24+. Set a temporary `APP_PASSWORD` (12+ characters) and run `node server.mjs user workspace-admin admin`. Clear that variable, run `npm start` and open http://127.0.0.1:3000. Use `.env.example` if you need a different database path or port.
 
-## Run locally
+Try a ₹150 grocery expense and a ₹1,000 Groceries limit using matching category names. The budget view shows ₹850 remaining. The journal sums rounded paise and shows dates as ledger days. The renewal list is ordered by recorded renewal date.
 
-Requires Node.js 24 or newer. The app uses native HTTP, SQLite and browser JavaScript. It has no npm dependencies.
-
-1. Copy `.env.example` to `.env` and configure any project-specific settings.
-2. Temporarily set the `APP_PASSWORD` environment variable to a unique password of at least 12 characters. Run `node --env-file-if-exists=.env server.mjs user workspace-admin admin`. Remove the password from your shell environment afterward. To provision a reader or standard account, use a different username and the `member` role.
-3. Run `npm start`. Open [http://127.0.0.1:3000](http://127.0.0.1:3000) and sign in.
-4. Select **Load sample data** to populate a labeled sample dashboard. Use **Workspace** in the overview data selector to view live and manually entered records.
-
-## Workflow
-
-Create expenses with a date and amount in INR. Add category budgets to compare against spending in the current UTC calendar month. Track the monthly cost, next renewal and status of each subscription. Renewals are tracked manually.
-
-## Architecture and deployment
-
-The browser interface calls a same-origin JSON API. The server validates requests and keeps sessions and account-scoped records in a local SQLite database. SQLite uses WAL mode. Back up the database consistently using SQLite's backup facilities or stop the process before copying the database and its companion files.
-
-Deploy each repository separately under a dedicated non-root service account. Attach persistent storage for `DB_PATH`. Use one Node process per database, a reverse proxy with HTTPS and its public HTTPS origin in `APP_ORIGIN`. Set `COOKIE_SECURE=1` and keep the app bound to loopback when the proxy is on the same host. Enforce proxy request limits and use edge rate limits for Internet-facing deployment. Application login throttling is per Node process and socket peer.
-
-Run `npm test` for the included HTTP regression suite. The optional browser smoke test under `docs/` was run using Playwright and Chromium against an isolated local instance.
-
-Engineered by ALK26.
+This is a manually entered INR ledger with per-account SQLite storage. It has no bank feeds, payments or automatic renewal reminders. Budget limits are reused across months. Samples have their own view. `npm test` exercises persistence and input validation.
