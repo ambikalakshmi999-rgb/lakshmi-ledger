@@ -1,0 +1,120 @@
+{
+  "slug": "lakshmi-ledger",
+  "name": "Lakshmi Ledger",
+  "layout": "ledger",
+  "category": "PERSONAL FINANCE",
+  "heading": "Spending overview",
+  "description": "Track expenses, set monthly category budgets and keep recurring subscriptions visible.",
+  "tables": {
+    "expenses": {
+      "label": "Expenses",
+      "description": "Record expenses in rupees with the transaction date.",
+      "fields": {
+        "Name": "text",
+        "Category": "text",
+        "Amount": "number",
+        "Date": "date"
+      }
+    },
+    "budgets": {
+      "label": "Monthly budgets",
+      "description": "Compare spending in the current calendar month by category.",
+      "fields": {
+        "Category": "text",
+        "Limit": "number"
+      }
+    },
+    "subscriptions": {
+      "label": "Subscriptions",
+      "description": "Manage monthly recurring costs and upcoming renewal dates.",
+      "fields": {
+        "Service": "text",
+        "Monthly cost": "number",
+        "Renewal": "date",
+        "Status": [
+          "Active",
+          "Paused",
+          "Cancelled"
+        ]
+      }
+    }
+  },
+  "samples": {
+    "expenses": [
+      [
+        "Grocery market",
+        "Groceries",
+        1120,
+        "CURRENT-MONTH-08"
+      ],
+      [
+        "Bus and metro",
+        "Transport",
+        340,
+        "CURRENT-MONTH-03"
+      ],
+      [
+        "Internet connection",
+        "Utilities",
+        699,
+        "CURRENT-MONTH-01"
+      ]
+    ],
+    "budgets": [
+      [
+        "Groceries",
+        4500
+      ],
+      [
+        "Transport",
+        1800
+      ]
+    ],
+    "subscriptions": [
+      [
+        "Music plan",
+        119,
+        "CURRENT-MONTH-25",
+        "Active"
+      ],
+      [
+        "Cloud storage",
+        130,
+        "CURRENT-MONTH-18",
+        "Active"
+      ]
+    ]
+  },
+  "metrics": [
+    {
+      "label": "Recorded spending",
+      "kind": "expenses",
+      "sum": "Amount",
+      "unit": "₹"
+    },
+    {
+      "label": "Monthly budget total",
+      "kind": "budgets",
+      "sum": "Limit",
+      "unit": "₹"
+    },
+    {
+      "label": "Active monthly subscriptions",
+      "kind": "subscriptions",
+      "sum": "Monthly cost",
+      "unit": "₹",
+      "field": "Status",
+      "match": "Active"
+    }
+  ],
+  "report": {
+    "title": "Spending by category",
+    "kind": "expenses",
+    "group": "Category",
+    "sum": "Amount"
+  },
+  "recent": "expenses",
+  "identity": "ALK26",
+  "tagline": "Quiet ambition. Meaningful innovation.",
+  "signature": "Engineered by ALK26."
+}
